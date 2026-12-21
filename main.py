@@ -19,9 +19,14 @@ def bot(message):
     return response.choices[0].message.content
 
 def main():
-    message = input("You: ")
-    answer = bot(message)
-    print("Jarvis: " + answer)
+    while True:
+        message = input("Ask Anything: (enter 'q' to quit): ").strip().lower()
+        if message == 'q':
+            print("Exiting...")
+            break
+    
+        answer = bot(message)
+        print("Jarvis: " + answer)
 
 if __name__ == "__main__":
     main()
