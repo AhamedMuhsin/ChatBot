@@ -9,24 +9,35 @@ llm = OpenAI(
     base_url="https://api.groq.com/openai/v1",
 )
 
-def bot(message):
-    response = llm.chat.completions.create(
-        model = "openai/gpt-oss-120b",
-        messages = [
-            {"role": "user", "content": message}
-        ]
-    )
-    return response.choices[0].message.content
+messages = [{"role": "system", "content": "your name is Jarvis. always introduce yourself as Jarvis. You are a helpful assistant genrator response in short funny vity way."}]
 
-def main():
+def bot(message):
+    messages.append({"role": "user", "content": message})
+    response = llm.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=messages
+    )
+
+    response_text = response.choices[0].message.content
+    messages.append({"role": "assistant", "content": response_text})
+
+    return response_text
+
+
+def chat():
     while True:
         message = input("Ask Anything: (enter 'q' to quit): ").strip().lower()
         if message == 'q':
             print("Exiting...")
             break
-    
+
         answer = bot(message)
-        print("Jarvis: " + answer)
+        print(answer)
+
+
+def main():
+    chat()
+
 
 if __name__ == "__main__":
     main()
